@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap');
+
+:root {
+  --cream: #fff7ec;
+  --paper: #fffaf2;
+  --ink: #3a2720;
+  --rose: #d78c8c;
+  --rose-dark: #a95656;
+  --shadow: rgba(58, 39, 32, 0.22);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top, #ffe8e1 0, var(--cream) 42%, #f7ded5 100%);
+  overflow-x: hidden;
+}
+
+.background-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255,255,255,.7) 1px, transparent 1px);
+  background-size: 34px 34px;
+  opacity: .35;
+}
+
+.container {
+  width: min(92vw, 760px);
+  margin: 0 auto;
+  padding: 48px 0 80px;
+  text-align: center;
+}
+
+.small-note {
+  margin: 0;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+h1, h2 {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+h1 {
+  margin: 10px 0 30px;
+  font-size: clamp(38px, 8vw, 72px);
+  line-height: .95;
+}
+
+.envelope-wrapper {
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+}
+
+.envelope {
+  position: relative;
+  width: min(360px, 82vw);
+  height: 230px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 22px 22px var(--shadow));
+  transition: transform .25s ease;
+}
+
+.envelope:hover { transform: translateY(-4px); }
+
+.body {
+  position: absolute;
+  inset: 66px 0 0;
+  background: linear-gradient(145deg, #f4b7ad, #e9a096);
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
+}
+
+.body::before,
+.body::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(255,255,255,.14);
+}
+
+.body::before {
+  left: 0;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.body::after {
+  right: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.flap {
+  position: absolute;
+  left: 0;
+  top: 66px;
+  width: 100%;
+  height: 126px;
+  background: #eda9a0;
+  clip-path: polygon(0 0, 50% 82%, 100% 0);
+  transform-origin: top center;
+  transition: transform .85s cubic-bezier(.2, .9, .2, 1);
+  z-index: 4;
+}
+
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 128px;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rose-dark);
+  color: white;
+  font-size: 24px;
+  z-index: 5;
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+.letter-preview {
+  position: absolute;
+  left: 50%;
+  top: 92px;
+  transform: translateX(-50%);
+  width: 68%;
+  height: 95px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border-radius: 8px 8px 0 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  z-index: 2;
+  transition: transform .85s cubic-bezier(.2, .9, .2, 1);
+}
+
+.envelope.open .flap { transform: rotateX(180deg); }
+.envelope.open .seal { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+.envelope.open .letter-preview { transform: translate(-50%, -95px); }
+
+.letter {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 1s ease, opacity .8s ease;
+}
+
+.letter.visible {
+  max-height: 1200px;
+  opacity: 1;
+}
+
+.letter-paper, .hidden-message {
+  margin: 10px auto 0;
+  padding: clamp(26px, 6vw, 56px);
+  max-width: 620px;
+  text-align: left;
+  background: var(--paper);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px var(--shadow);
+  line-height: 1.75;
+}
+
+.date {
+  text-align: right;
+  opacity: .65;
+  margin-top: 0;
+}
+
+.letter-paper h2, .hidden-message h2 {
+  font-size: 42px;
+  margin: 0 0 10px;
+}
+
+.surprise {
+  margin-top: 18px;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 20px;
+  background: var(--rose-dark);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hidden-message {
+  display: none;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.hidden-message.visible { display: block; }
+
+@media (max-width: 520px) {
+  .container { padding-top: 34px; }
+  .envelope-wrapper { min-height: 260px; }
+}

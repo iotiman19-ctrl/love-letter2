@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <main class="container">
+    <p class="small-note">A little letter for you</p>
+    <h1>Open when you miss me</h1>
+
+    <section class="envelope-wrapper" aria-label="Interactive letter envelope">
+      <button class="envelope" id="openEnvelope" aria-label="Open the letter">
+        <span class="flap"></span>
+        <span class="body"></span>
+        <span class="seal">♥</span>
+        <span class="letter-preview">Click me</span>
+      </button>
+    </section>
+
+    <section class="letter" id="letter" aria-hidden="true">
+      <div class="letter-paper">
+        <p class="date">July 2026</p>
+        <h2>Dear you,</h2>
+        <p>
+          Replace this with your real letter. Write like you talk to him: soft, funny, sincere, not too perfect. The imperfect parts are usually the ones that hit hardest.
+        </p>
+        <p>
+          You can add memories here: the first time you laughed together, something small he does that makes you feel safe, or one ridiculous inside joke that only you two understand.
+        </p>
+        <p>
+          And then end with something simple but deadly cute. Example: I hope this made you smile. Now come get your real surprise.
+        </p>
+        <button class="surprise" id="showSurprise">One last surprise</button>
+      </div>
+    </section>
+
+    <section class="hidden-message" id="hiddenMessage">
+      <h2>Surprise ✨</h2>
+      <p>Add your final message here: maybe the location of the dinner, a QR code clue, or “look under the pillow”. Drama. Cinema. Oscar-worthy.</p>
+    </section>
+  </main>
+
+  <!-- Optional music: add a file called music.mp3 inside /assets and uncomment below -->
+  <!-- <audio id="music" src="assets/music.mp3" loop></audio> -->
+
+  <script src="script.js"></script>
+</body>
+</html>
